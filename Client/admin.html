@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+</head>
+
+<body>
+
+<h1>Client Orders</h1>
+
+<ul id="orders"></ul>
+
+<script>
+
+async function loadOrders(){
+
+const res = await fetch("http://localhost:5000/orders")
+
+const data = await res.json()
+
+const list = document.getElementById("orders")
+
+data.forEach(order=>{
+
+const li = document.createElement("li")
+
+li.innerHTML = `
+<b>${order.name}</b> - ${order.projectType}
+<br>
+${order.description}
+<hr>
+`
+
+list.appendChild(li)
+
+})
+
+}
+
+loadOrders()
+
+</script>
+
+</body>
+</html>
